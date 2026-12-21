@@ -29,6 +29,13 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:'Noto Sans
 .hero-text { flex:1 1 auto; min-width:0; }
 .hero-art { flex:0 0 auto; width:342px; }
 .hero-art img { display:block; width:100%; height:auto; }
+.hero-layers { position:relative; width:100%; aspect-ratio:819/585; }
+.hero-layers .hl { position:absolute; display:block; max-width:none; transition:transform .7s cubic-bezier(.2,.8,.2,1); will-change:transform; user-select:none; -webkit-user-drag:none; }
+.hero-layers .hl-blob{left:1.95%;top:2.74%;width:90.60%;height:94.53%}
+.hero-layers .hl-squiggle{left:4.76%;top:29.40%;width:36.14%;height:44.62%}
+.hero-layers .hl-robot{left:33.09%;top:19.15%;width:40.05%;height:61.37%}
+.hero-layers .hl-star{left:65.57%;top:28.72%;width:32.48%;height:46.15%}
+@media (prefers-reduced-motion: reduce) { .hero-layers .hl { transition:none; } }
 @media (max-width:760px) { .hero { flex-direction:column; align-items:stretch; } .hero-art { width:234px; align-self:center; } }
 .hero h1 { margin:0 0 12px; font-size:40px; line-height:1.15; font-weight:800; }
 .hero h1 em { font-style:normal; color:var(--accent); }
@@ -174,7 +181,7 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
 <p class="updated">עודכן ב־21 בדצמבר 2026 · מתעדכן כל יום על ידי הסוכן של <a href="https://alex-true.com" target="_blank" rel="noopener"><bdi>alex-true.com</bdi></a></p><h1 aria-label="אירועים בנושאי AI, עיצוב ו־design systems, במקום אחד"><span class="rot" aria-hidden="true" data-words="מיטאפים|אירועים|כנסים|האקתונים|לייבים|סדנאות|וובינרים"><span class="rw">מיטאפים</span></span> בנושאי <em>AI</em>, עיצוב<br>ו־design systems, במקום אחד</h1>
 <div class="stats"><span class="st-all">50 אירועים קרובים</span><span class="st-phys">17 פיזיים</span><span class="st-onl">33 אונליין</span><span class="st-free">28 בחינם</span></div>
 </div>
-<div class="hero-art"><img src="img/t-hero-robot.png" alt=""></div>
+<div class="hero-art"><div class="hero-layers" aria-hidden="true"><img class="hl hl-blob" src="img/hero-blob.webp" alt="" data-d="0.3"><img class="hl hl-squiggle" src="img/hero-squiggle.webp" alt="" data-d="0.8"><img class="hl hl-robot" src="img/hero-robot.webp" alt="" data-d="0.55"><img class="hl hl-star" src="img/hero-star.webp" alt="" data-d="1"></div></div>
 </div>
 <section data-w="w1"><div class="sh"><h2>השבוע</h2><span class="count">4 אירועים</span></div><div class="grid"><article class="card" data-end="2026-12-18T20:00:00+02:00" data-free><a class="cl" href="https://maven.com/p/9ae505/how-ux-can-influence-without-authority" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-influence.jpg" alt="" loading="lazy"><span class="badge">חינם</span></div><h3>איך אנשי UX משפיעים על החלטות בלי סמכות פורמלית, ומשיגים תמיכה של בעלי עניין</h3><p class="when"><span>יום שישי 18.12 · 19:00 עד 20:00</span></p><p class="orig"><bdi>How UX Can Influence Without Authority</bdi></p><p class="by">שיעור חינם ב־Maven</p><p class="place">אונליין בזום, עם הקלטה</p><p class="host">מנחות: שרה רידל ואלי קולר (ZoCo Design)</p><div class="chips"><span class="chip online">אונליין</span><span class="chip lang">אנגלית</span><span class="chip">חינם</span><span class="chip">עיצוב</span></div></a></article>
 <article class="card" data-end="2026-12-18T20:30:00+02:00" data-free><a class="cl" href="https://maven.com/p/4fb272/design-therapy-the-1-1-you-wish-you-had" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-therapy.jpg" alt="" loading="lazy"><span class="badge">חינם</span></div><h3>אימון קבוצתי למעצבים: איך הופכים תסכול בעבודה לשיחה עניינית עם המנהל</h3><p class="when"><span>יום שישי 18.12 · 20:00 עד 20:30</span></p><p class="orig"><bdi>Design Therapy: The 1:1 You Wish You Had</bdi></p><p class="by">שיעור חינם ב־Maven</p><p class="place">אונליין בזום, עם הקלטה</p><p class="host">מנחה: רוב סיימון</p><div class="chips"><span class="chip online">אונליין</span><span class="chip lang">אנגלית</span><span class="chip">חינם</span><span class="chip">עיצוב</span></div></a></article>
@@ -254,7 +261,7 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
 <p class="hint">All times are Israel time.</p>
 <div class="stats"><span class="st-all">50 upcoming</span><span class="st-phys">17 in person</span><span class="st-onl">33 online</span><span class="st-free">28 free</span></div>
 </div>
-<div class="hero-art"><img src="img/t-hero-robot.png" alt=""></div>
+<div class="hero-art"><div class="hero-layers" aria-hidden="true"><img class="hl hl-blob" src="img/hero-blob.webp" alt="" data-d="0.3"><img class="hl hl-squiggle" src="img/hero-squiggle.webp" alt="" data-d="0.8"><img class="hl hl-robot" src="img/hero-robot.webp" alt="" data-d="0.55"><img class="hl hl-star" src="img/hero-star.webp" alt="" data-d="1"></div></div>
 </div>
 <section data-w="w1"><div class="sh"><h2>This week</h2><span class="count">4 events</span></div><div class="grid"><article class="card" data-end="2026-12-18T20:00:00+02:00" data-free><a class="cl" href="https://maven.com/p/9ae505/how-ux-can-influence-without-authority" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-influence.jpg" alt="" loading="lazy"><span class="badge">Free</span></div><h3>How UX Can Influence Without Authority</h3><p class="when"><span>Fri 18 Dec · 19:00 to 20:00</span></p><p class="by">Free lesson by Maven</p><p class="place">Online on Zoom, with recording</p><p class="host">Hosts: Sara Riedel and Ellie Koewler (ZoCo Design)</p><div class="chips"><span class="chip online">Online</span><span class="chip lang">Eng</span><span class="chip">Free</span><span class="chip">Design</span></div></a></article>
 <article class="card" data-end="2026-12-18T20:30:00+02:00" data-free><a class="cl" href="https://maven.com/p/4fb272/design-therapy-the-1-1-you-wish-you-had" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-therapy.jpg" alt="" loading="lazy"><span class="badge">Free</span></div><h3>Design Therapy: The 1:1 You Wish You Had</h3><p class="when"><span>Fri 18 Dec · 20:00 to 20:30</span></p><p class="by">Free lesson by Maven</p><p class="place">Online on Zoom, with recording</p><p class="host">Host: Rob Simon</p><div class="chips"><span class="chip online">Online</span><span class="chip lang">Eng</span><span class="chip">Free</span><span class="chip">Design</span></div></a></article>
@@ -610,6 +617,32 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
     if (k === today) { var bb = document.createElement('b'); bb.textContent = lab; sp.appendChild(bb); }
     else sp.appendChild(document.createTextNode(lab));
     sp.appendChild(document.createTextNode(t.slice(m[0].length)));
+  });
+})();
+</script>
+<script>
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MOVE = { blob:[-6,-4,0,0], squiggle:[10,7,-4,0], robot:[6,5,5,0], star:[12,9,28,.05] };
+  document.querySelectorAll('.hero-layers').forEach(function(box){
+    var layers = Array.prototype.slice.call(box.querySelectorAll('.hl'));
+    var frame = 0, px = 0, py = 0;
+    function apply(){
+      frame = 0;
+      layers.forEach(function(el){
+        var k = el.className.match(/hl-(\w+)/)[1], m = MOVE[k] || [0,0,0,0];
+        el.style.transform = 'translate(' + (px*m[0]).toFixed(2) + 'px,' + (py*m[1]).toFixed(2) + 'px) rotate(' + (px*m[2]).toFixed(2) + 'deg) scale(' + (1 + Math.abs(px)*m[3]).toFixed(3) + ')';
+      });
+    }
+    function move(e){
+      if (e.pointerType === 'touch') return;
+      var r = box.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+      py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+      if (!frame) frame = requestAnimationFrame(apply);
+    }
+    box.addEventListener('pointermove', move);
+    box.addEventListener('pointerleave', function(){ px = 0; py = 0; layers.forEach(function(el){ el.style.transform = ''; }); });
   });
 })();
 </script>
