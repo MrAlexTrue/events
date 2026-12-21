@@ -187,6 +187,28 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
 .stats span + span::before { content:"·"; margin:0 10px; color:var(--muted); font-weight:400; }
 
 .updated a, footer a { color:var(--accent); font-weight:600; }
+.updated a, footer a { white-space:nowrap; }
+.hero-art .hero-static { display:none; }
+.hero h1 br.m { display:none; }
+@media (max-width:600px) {
+  .hero { padding:20px 0 4px; gap:16px; }
+  .hero-art { display:none; }
+  .hero-layers { display:none; }
+  .hero-art .hero-static { display:block; width:100%; height:auto; }
+  .hero h1 { font-size:26px; line-height:1.2; margin:0 0 8px; }
+  .hero h1 br.d { display:none; }
+  .hero h1 br.m { display:inline; }
+  .hero h1 .nw { white-space:nowrap; }
+  .hero-text .updated { font-size:12px; line-height:1.5; }
+  .stats { gap:2px 14px; margin-top:10px; }
+  .stats span { font-size:14px; }
+  .stats { align-items:baseline; }
+  .stats .pastlink { font-size:14px; line-height:inherit; margin:0; text-underline-offset:3px; }
+  .fbar { position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:var(--bg); flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:24px -24px 0; padding:10px 24px; gap:6px; box-shadow:0 1px 0 var(--line); }
+  .fbar::-webkit-scrollbar { display:none; }
+  .fbar > *, .fbar .fgrp > * { flex:0 0 auto; white-space:nowrap; }
+  .stats span + span::before, .stats .pastlink::before { content:none; display:none; }
+}
 </style>
 </head>
 <body>
@@ -195,10 +217,10 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
 <div class="langbar"><button type="button" class="langbtn" data-to="en" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>English</button></div>
 <div class="hero">
 <div class="hero-text">
-<p class="updated">עודכן ב־21 בדצמבר 2026 · מתעדכן כל יום על ידי הסוכן של <a href="https://alex-true.com" target="_blank" rel="noopener"><bdi>alex-true.com</bdi></a></p><h1 aria-label="אירועים בנושאי AI, עיצוב ו־design systems, במקום אחד"><span class="rot" aria-hidden="true" data-words="מיטאפים|אירועים|כנסים|האקתונים|לייבים|סדנאות|וובינרים"><span class="rw">מיטאפים</span></span> בנושאי <em>AI</em>, עיצוב<br>ו־design systems, במקום אחד</h1>
+<p class="updated">עודכן ב־21 בדצמבר 2026 · מתעדכן כל יום על ידי הסוכן של <a href="https://alex-true.com" target="_blank" rel="noopener"><bdi>alex-true.com</bdi></a></p><h1 aria-label="אירועים בנושאי AI, עיצוב ו־design systems, במקום אחד"><span class="rot" aria-hidden="true" data-words="מיטאפים|אירועים|כנסים|האקתונים|לייבים|סדנאות|וובינרים"><span class="rw">מיטאפים</span></span> בנושאי <em>AI</em>,<br class="m"> <span class="nw">עיצוב <br class="d">ו־design systems,</span> <span class="nw">במקום אחד</span></h1>
 <div class="stats"><span class="st-all">51 אירועים קרובים</span><span class="st-phys">18 פיזיים</span><span class="st-onl">33 אונליין</span><span class="st-free">28 בחינם</span></div>
 </div>
-<div class="hero-art"><div class="hero-layers" aria-hidden="true"><img class="hl hl-blob" src="img/hero-blob.webp" alt="" data-d="0.3"><img class="hl hl-squiggle" src="img/hero-squiggle.webp" alt="" data-d="0.8"><img class="hl hl-robot" src="img/hero-robot.webp" alt="" data-d="0.55"><img class="hl hl-star" src="img/hero-star.webp" alt="" data-d="1"></div></div>
+<div class="hero-art"><img class="hero-static" src="img/hero-static.webp" alt="" width="360" height="257" loading="lazy" aria-hidden="true"><div class="hero-layers" aria-hidden="true"><img class="hl hl-blob" src="img/hero-blob.webp" alt="" loading="lazy" data-d="0.3"><img class="hl hl-squiggle" src="img/hero-squiggle.webp" alt="" loading="lazy" data-d="0.8"><img class="hl hl-robot" src="img/hero-robot.webp" alt="" loading="lazy" data-d="0.55"><img class="hl hl-star" src="img/hero-star.webp" alt="" loading="lazy" data-d="1"></div></div>
 </div>
 <section data-w="w1"><div class="sh"><h2>השבוע</h2><span class="count">4 אירועים</span></div><div class="grid"><article class="card" data-end="2026-12-18T20:00:00+02:00" data-free><a class="cl" href="https://maven.com/p/9ae505/how-ux-can-influence-without-authority" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-influence.jpg" alt="" loading="lazy"><span class="badge">חינם</span></div><h3>איך אנשי UX משפיעים על החלטות בלי סמכות פורמלית, ומשיגים תמיכה של בעלי עניין</h3><p class="when"><span>יום שישי 18.12 · 19:00 עד 20:00</span></p><p class="orig"><bdi>How UX Can Influence Without Authority</bdi></p><p class="by">שיעור חינם ב־Maven</p><p class="place">אונליין בזום, עם הקלטה</p><p class="host">מנחות: שרה רידל ואלי קולר (ZoCo Design)</p><div class="chips"><span class="chip online">אונליין</span><span class="chip lang">אנגלית</span><span class="chip">חינם</span><span class="chip">עיצוב</span></div></a></article>
 <article class="card" data-end="2026-12-18T20:30:00+02:00" data-free><a class="cl" href="https://maven.com/p/4fb272/design-therapy-the-1-1-you-wish-you-had" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-therapy.jpg" alt="" loading="lazy"><span class="badge">חינם</span></div><h3>אימון קבוצתי למעצבים: איך הופכים תסכול בעבודה לשיחה עניינית עם המנהל</h3><p class="when"><span>יום שישי 18.12 · 20:00 עד 20:30</span></p><p class="orig"><bdi>Design Therapy: The 1:1 You Wish You Had</bdi></p><p class="by">שיעור חינם ב־Maven</p><p class="place">אונליין בזום, עם הקלטה</p><p class="host">מנחה: רוב סיימון</p><div class="chips"><span class="chip online">אונליין</span><span class="chip lang">אנגלית</span><span class="chip">חינם</span><span class="chip">עיצוב</span></div></a></article>
@@ -274,11 +296,11 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
 <div class="langbar"><button type="button" class="langbtn" data-to="he" lang="he"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>עברית</button></div>
 <div class="hero">
 <div class="hero-text">
-<p class="updated">Updated 21 December 2026 · Refreshed daily by the agent of <a href="https://alex-true.com" target="_blank" rel="noopener"><bdi>alex-true.com</bdi></a></p><h1 aria-label="AI, design and design system events, in one place"><em>AI</em>, design and design system<br><span class="rot" aria-hidden="true" data-words="meetups|events|conferences|hackathons|livestreams|workshops|webinars"><span class="rw">meetups</span></span>, in one place</h1>
+<p class="updated">Updated 21 December 2026 · Refreshed daily by the agent of <a href="https://alex-true.com" target="_blank" rel="noopener"><bdi>alex-true.com</bdi></a></p><h1 aria-label="AI, design and design system events, in one place"><em>AI</em>, design and design system <br class="d"><span class="rot" aria-hidden="true" data-words="meetups|events|conferences|hackathons|livestreams|workshops|webinars"><span class="rw">meetups</span></span>, in one place</h1>
 <p class="hint">All times are Israel time.</p>
 <div class="stats"><span class="st-all">51 upcoming</span><span class="st-phys">18 in person</span><span class="st-onl">33 online</span><span class="st-free">28 free</span></div>
 </div>
-<div class="hero-art"><div class="hero-layers" aria-hidden="true"><img class="hl hl-blob" src="img/hero-blob.webp" alt="" data-d="0.3"><img class="hl hl-squiggle" src="img/hero-squiggle.webp" alt="" data-d="0.8"><img class="hl hl-robot" src="img/hero-robot.webp" alt="" data-d="0.55"><img class="hl hl-star" src="img/hero-star.webp" alt="" data-d="1"></div></div>
+<div class="hero-art"><img class="hero-static" src="img/hero-static.webp" alt="" width="360" height="257" loading="lazy" aria-hidden="true"><div class="hero-layers" aria-hidden="true"><img class="hl hl-blob" src="img/hero-blob.webp" alt="" loading="lazy" data-d="0.3"><img class="hl hl-squiggle" src="img/hero-squiggle.webp" alt="" loading="lazy" data-d="0.8"><img class="hl hl-robot" src="img/hero-robot.webp" alt="" loading="lazy" data-d="0.55"><img class="hl hl-star" src="img/hero-star.webp" alt="" loading="lazy" data-d="1"></div></div>
 </div>
 <section data-w="w1"><div class="sh"><h2>This week</h2><span class="count">4 events</span></div><div class="grid"><article class="card" data-end="2026-12-18T20:00:00+02:00" data-free><a class="cl" href="https://maven.com/p/9ae505/how-ux-can-influence-without-authority" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-influence.jpg" alt="" loading="lazy"><span class="badge">Free</span></div><h3>How UX Can Influence Without Authority</h3><p class="when"><span>Fri 18 Dec · 19:00 to 20:00</span></p><p class="by">Free lesson by Maven</p><p class="place">Online on Zoom, with recording</p><p class="host">Hosts: Sara Riedel and Ellie Koewler (ZoCo Design)</p><div class="chips"><span class="chip online">Online</span><span class="chip lang">Eng</span><span class="chip">Free</span><span class="chip">Design</span></div></a></article>
 <article class="card" data-end="2026-12-18T20:30:00+02:00" data-free><a class="cl" href="https://maven.com/p/4fb272/design-therapy-the-1-1-you-wish-you-had" target="_blank" rel="noopener"><div class="media"><img src="img/t-mvt6-therapy.jpg" alt="" loading="lazy"><span class="badge">Free</span></div><h3>Design Therapy: The 1:1 You Wish You Had</h3><p class="when"><span>Fri 18 Dec · 20:00 to 20:30</span></p><p class="by">Free lesson by Maven</p><p class="place">Online on Zoom, with recording</p><p class="host">Host: Rob Simon</p><div class="chips"><span class="chip online">Online</span><span class="chip lang">Eng</span><span class="chip">Free</span><span class="chip">Design</span></div></a></article>
@@ -358,7 +380,7 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
     if (t && t.getAttribute('data-title')) document.title = t.getAttribute('data-title');
     if (save) { try { localStorage.setItem('evlang', l); } catch (e) {} }
     window.dispatchEvent(new Event('resize'));
-    window.scrollTo(0, 0);
+    try { window.scrollTo(0, 0); document.body.scrollTop = 0; } catch(e){}
   }
   var l = 'he';
   if (/^#en\b/.test(location.hash)) l = 'en';
