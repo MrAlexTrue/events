@@ -207,6 +207,7 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
   .fbar { position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:var(--bg); flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:24px -24px 0; padding:10px 24px; gap:6px; box-shadow:0 1px 0 var(--line); }
   .fbar::-webkit-scrollbar { display:none; }
   .fbar > *, .fbar .fgrp > * { flex:0 0 auto; white-space:nowrap; }
+  .fbar .fclear { order:-1; }
   .stats span + span::before, .stats .pastlink::before { content:none; display:none; }
 }
 </style>
@@ -545,6 +546,7 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
       sel = {}; st.sel = sel;
       bar.querySelectorAll('.fchip').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
       applyAll();
+      try { bar.scrollTo({ left:0, behavior:'smooth' }); } catch (e) { bar.scrollLeft = 0; }
     });
     bar.appendChild(clr);
     var empty = el('p', 'fempty', t.none); empty.hidden = true;
@@ -594,6 +596,7 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
     st.ftg.title = t.label;
 
     root.classList.toggle('in-past', view === 'past');
+    if (window.__updStats) window.__updStats(root);
   }
   function applyAll(){ states.forEach(apply); }
   function go(v){
@@ -714,6 +717,20 @@ h1 .rw.out { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
     if (thisWeek) first.insertAdjacentElement('afterend', box);
     else first.insertAdjacentElement('beforebegin', box);
   });
+})();
+</script>
+<script>
+(function(){
+  // English view: hide original-title lines that are in Hebrew.
+  document.querySelectorAll('.L[data-l="en"] .orig').forEach(function(p){ if (/[\u0590-\u05FF]/.test(p.textContent)) p.hidden = true; });
+  // Top counts follow the tag filters.
+  window.__updStats = function(root){
+    var cards = Array.prototype.filter.call(root.querySelectorAll('section[data-w] .card'), function(c){ return !c.hidden; });
+    var phys = 0, free = 0;
+    cards.forEach(function(c){ if (c.querySelector('.chip.phys')) phys++; if (c.hasAttribute('data-free')) free++; });
+    function set(cls, n){ var el = root.querySelector('.stats .' + cls); if (el) el.textContent = n + el.textContent.replace(/^[\d,]+/, ''); }
+    set('st-all', cards.length); set('st-phys', phys); set('st-onl', cards.length - phys); set('st-free', free);
+  };
 })();
 </script>
 <script data-goatcounter="https://alextrue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
